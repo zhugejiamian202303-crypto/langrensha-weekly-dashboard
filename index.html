@@ -248,6 +248,11 @@ footer{border-top:1px solid var(--color-border);background:rgba(255,255,255,.8);
 .kpi-grid.jl{grid-template-columns:repeat(3,1fr)}
 .chart-tall{height:400px}
 .chart-mid{height:340px}
+.cost-cell{padding-top:8px!important;padding-bottom:8px!important}
+.cost-cell .cost-v{display:block;font-weight:800;line-height:1.3}
+.cost-cell .cost-sub{display:block;margin-top:3px;white-space:nowrap}
+.delta.sm{font-size:10px;padding:1px 5px;font-weight:700;letter-spacing:0;white-space:nowrap}
+.cost-note{display:block;font-size:9px;color:var(--color-text-muted);margin-top:2px;line-height:1.1}
 </style>
 </head>
 <body>
@@ -328,7 +333,7 @@ footer{border-top:1px solid var(--color-border);background:rgba(255,255,255,.8);
     </div>
     <div class="card" style="margin-top:var(--space-6)">
       <div class="card-head">
-        <div><div class="card-title">渠道周明细表</div><div class="card-sub">按周切换，含消耗与激活成本环比；「三周汇总」成本按加权口径重算</div></div>
+        <div><div class="card-title">渠道周明细表</div><div class="card-sub">按周切换，每项成本均内嵌「较上周」环比（下降标「改善」）；「三周汇总」成本按加权口径重算</div></div>
         <div class="seg" id="chWeekSeg">
           <button data-week="W1">12.14–12.20</button>
           <button data-week="W2">12.21–12.27</button>
@@ -368,7 +373,7 @@ footer{border-top:1px solid var(--color-border);background:rgba(255,255,255,.8);
     <div class="grid-4" style="margin-top:var(--space-6)" id="jlInsights"></div>
     <div class="card" style="margin-top:var(--space-6)">
       <div class="card-head">
-        <div><div class="card-title">人群包明细表</div><div class="card-sub">按周切换，含消耗与激活成本环比</div></div>
+        <div><div class="card-title">人群包明细表</div><div class="card-sub">按周切换，三项成本均内嵌「较上周」环比</div></div>
         <div class="seg" id="jlWeekSeg">
           <button data-week="W1">12.14–12.20</button>
           <button data-week="W2">12.21–12.27</button>
@@ -408,7 +413,7 @@ footer{border-top:1px solid var(--color-border);background:rgba(255,255,255,.8);
     <div class="grid-4" style="margin-top:var(--space-6)" id="typeInsights"></div>
     <div class="card" style="margin-top:var(--space-6)">
       <div class="card-head">
-        <div><div class="card-title">素材类型明细表</div><div class="card-sub">选择周次后显示该周全量类型，切到 12.28–1.3 时含环比</div></div>
+        <div><div class="card-title">素材类型明细表</div><div class="card-sub">切换周次显示全量类型，12.28–1.3 的各项成本内嵌「较上周」环比</div></div>
       </div>
       <div class="table-scroll" id="typeTable"></div>
     </div>
@@ -435,7 +440,7 @@ footer{border-top:1px solid var(--color-border);background:rgba(255,255,255,.8);
     </div>
     <div class="grid-2" style="margin-top:var(--space-6)" id="catCards"></div>
     <div class="card" style="margin-top:var(--space-6)">
-      <div class="card-head"><div><div class="card-title">分类周明细表</div><div class="card-sub">两期共 6 行，含源表占比原值与 10 项指标</div></div></div>
+      <div class="card-head"><div><div class="card-title">分类周明细表</div><div class="card-sub">两期共 6 行，最新周三项成本内嵌「较上周」环比，含源表占比原值</div></div></div>
       <div class="table-scroll" id="catTable"></div>
     </div>
   </section>
@@ -460,7 +465,7 @@ footer{border-top:1px solid var(--color-border);background:rgba(255,255,255,.8);
       <div class="grid-2" id="mwCards" style="align-content:start"></div>
     </div>
     <div class="card" style="margin-top:var(--space-6)">
-      <div class="card-head"><div><div class="card-title">视频 vs 图片 10 项指标全景对比</div><div class="card-sub">与素材分类周表口径独立，按原表呈现</div></div></div>
+      <div class="card-head"><div><div class="card-title">视频 vs 图片 10 项指标全景对比</div><div class="card-sub">与素材分类周表口径独立；图片行成本附「较上周」跨表参考</div></div></div>
       <div class="table-scroll" id="mwTable"></div>
     </div>
   </section>
@@ -474,12 +479,12 @@ footer{border-top:1px solid var(--color-border);background:rgba(255,255,255,.8);
     </div>
     <div class="note-list">
       <div class="note-item"><span class="note-idx">1</span><div><b>「最近 3 周」定义：</b>以工作簿周期标签为准，取 12.14–12.20、12.21–12.27、12.28–1.3。渠道周数据与巨量投放表 3 周齐全；巨量素材类型周表、素材分类周表仅含后 2 期，巨量素材周表为两类素材汇总。</div></div>
-      <div class="note-item"><span class="note-idx">2</span><div><b>环比算法：</b>统一按 (本周 − 上周) ÷ |上周| × 100% 计算，涨红跌绿；成本类下降标绿并注「改善」。上周为 0 或空缺显示「—」。不沿用渠道周数据右侧的源表对比列。</div></div>
+      <div class="note-item"><span class="note-idx">2</span><div><b>环比算法：</b>统一按 (本周 − 上周) ÷ |上周| × 100% 计算，涨红跌绿；所有明细表的成本单元格均内嵌「较上周」环比，成本下降标绿并注「改善」、上升标红并注「上升」。上周为 0 或空缺显示「较上周 —」。不沿用渠道周数据右侧的源表对比列。</div></div>
       <div class="note-item"><span class="note-idx">3</span><div><b>渠道大盘加权口径：</b>总览 KPI 中激活成本 = 四渠道消耗合计 ÷ 激活量合计，次留率 = 次留量合计 ÷ 激活量合计；明细表「三周汇总」用同样加权方法，不直接平均各周成本。</div></div>
       <div class="note-item"><span class="note-idx">4</span><div><b>华为本周骤降：</b>12.28–1.3 华为消耗 ¥676.05（上周 ¥98,687.06），导致渠道大盘消耗环比 -82.01%，按源表原样呈现，未做剔除或平滑。</div></div>
       <div class="note-item"><span class="note-idx">5</span><div><b>巨量投放与素材类型口径差异：</b>12.21–12.27 两表汇总均为 ¥17,218.52；12.28–1.3 巨量投放汇总 ¥8,573.89、巨量素材类型/分类合计 ¥8,582.45，相差 8.56 元。各表独立呈现，未强行对齐。</div></div>
       <div class="note-item"><span class="note-idx">6</span><div><b>分类周表占比异常：</b>12.21–12.27 视频消耗占比源表写 191.55%（实际 95.48%），原值保留在明细表，图表按实际金额重算占比。</div></div>
-      <div class="note-item"><span class="note-idx">7</span><div><b>素材周表非分周明细：</b>视频行标 12.21–12.27、图片行标 12.28–1.3，合计 ¥10,467.85 为两行之和，与分类周表两期累计 ¥25,800.97 属不同口径，不可相加或互推趋势。</div></div>
+      <div class="note-item"><span class="note-idx">7</span><div><b>素材周表非分周明细：</b>视频行标 12.21–12.27、图片行标 12.28–1.3，合计 ¥10,467.85 为两行之和，与分类周表两期累计 ¥25,800.97 属不同口径，不可相加或互推趋势；图片行（12.28–1.3）成本单元格中的「较上周」为跨表参考巨量素材分类周表 12.21–12.27 图片行，仅作参考。</div></div>
       <div class="note-item"><span class="note-idx">8</span><div><b>零分母处理：</b>源表中的 <code>#DIV/0!</code>、<code>#REF!</code> 统一显示为「—」，不参与均值或环比计算。</div></div>
     </div>
   </section>
@@ -555,13 +560,17 @@ const fmtMoney0 = n => n == null ? "—" : "¥" + Math.round(n).toLocaleString("
 const fmtPct = n => n == null ? "—" : n.toFixed(2) + "%";
 const chg = (cur, prev) => (prev == null || prev === 0 || cur == null) ? null : (cur - prev) / Math.abs(prev) * 100;
 function deltaHtml(p, opts={}){
-  if(p == null) return '<span class="delta flat">—</span>';
+  const sm = opts.small ? " sm" : "", pre = opts.small ? "较上周 " : "";
+  if(p == null) return `<span class="delta flat${sm}">${pre}—</span>`;
   const up = p > 0.005, down = p < -0.005;
   const cls = up ? "up" : down ? "down" : "flat";
   const arrow = up ? "▲" : down ? "▼" : "–";
   let hint = "";
   if(opts.invertCost && (up || down)) hint = down ? " 改善" : " 上升";
-  return `<span class="delta ${cls}">${arrow} ${Math.abs(p).toFixed(2)}%${hint}</span>`;
+  return `<span class="delta ${cls}${sm}">${pre}${arrow} ${Math.abs(p).toFixed(2)}%${hint}</span>`;
+}
+function costCell(cur, prev, fmt=fmtMoney, note=""){
+  return `<td class="cost-cell"><span class="cost-v num">${fmt(cur)}</span><span class="cost-sub">${deltaHtml(chg(cur,prev),{invertCost:true,small:true})}${note?`<span class="cost-note">${note}</span>`:""}</span></td>`;
 }
 function grad(color, a1=0.96, a2=0.62){
   return new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:hexAlpha(color,a1)},{offset:1,color:hexAlpha(color,a2)}]);
@@ -779,24 +788,33 @@ function renderChTable(weekKey){
   const cur=chAggByChannel(weekKey);
   const prevKey=weekKey==="W3"?"W2":weekKey==="W2"?"W1":null;
   const prev=prevKey?chAggByChannel(prevKey):null;
+  const curSrc=weekKey==="ALL"?CH_ALL:chByWeek(WEEKS.find(w=>w.key===weekKey)[3]);
+  const prevSrc=prevKey?chByWeek(WEEKS.find(w=>w.key===prevKey)[3]):[];
   let h='<table><thead><tr><th>渠道</th><th>消耗</th><th>展示</th><th>下载量</th><th>下载成本</th><th>激活量</th><th>激活成本</th><th>激活出价</th><th>次留量</th><th>次留成本</th><th>次留率</th>';
-  if(prev) h+='<th>消耗环比</th><th>激活成本环比</th>';
+  if(prev) h+='<th>消耗环比</th>';
   h+='</tr></thead><tbody>';
   cur.forEach((r,i)=>{
-    const src=(weekKey==="ALL"?CH_ALL:chByWeek(WEEKS.find(w=>w.key===weekKey)[3])).find(x=>x.channel===r.channel);
+    const src=curSrc.find(x=>x.channel===r.channel);
+    const psrc=prevSrc.find(x=>x.channel===r.channel);
     h+=`<tr><td><span class="type-dot" style="background:${COLORS[i]}"></span>${r.channel}</td>
       <td>${fmtMoney(r.spend)}</td><td>${fmtInt(r.impressions)}</td><td>${fmtInt(r.downloads)}</td>
-      <td>${fmtMoney(r.dlCost)}</td><td>${fmtInt(r.activations)}</td><td>${fmtMoney(r.actCost)}</td>
-      <td>${src?.bid??"—"}</td><td>${fmtInt(r.retained)}</td><td>${fmtMoney(r.retCost)}</td><td>${fmtPct(r.retRate)}</td>`;
-    if(prev) h+=`<td>${deltaHtml(chg(r.spend,prev[i].spend))}</td><td>${deltaHtml(chg(r.actCost,prev[i].actCost),{invertCost:true})}</td>`;
+      ${costCell(r.dlCost,prev?.[i].dlCost)}
+      <td>${fmtInt(r.activations)}</td>
+      ${costCell(r.actCost,prev?.[i].actCost)}
+      ${costCell(src?.bid,weekKey==="ALL"?null:psrc?.bid,v=>v==null?"—":"¥"+Number(v).toFixed(2))}
+      <td>${fmtInt(r.retained)}</td>
+      ${costCell(r.retCost,prev?.[i].retCost)}
+      <td>${fmtPct(r.retRate)}</td>`;
+    if(prev) h+=`<td>${deltaHtml(chg(r.spend,prev[i].spend))}</td>`;
     h+='</tr>';
   });
-  const tot=chAgg(weekKey==="ALL"?CH_ALL:chByWeek(WEEKS.find(w=>w.key===weekKey)[3]));
+  const tot=chAgg(curSrc);
   const pt=prev?chAgg(chByWeek(WEEKS.find(w=>w.key===prevKey)[3])):null;
   h+=`<tr class="total-row"><td>四渠道合计</td><td>${fmtMoney(tot.spend)}</td><td>${fmtInt(tot.impressions)}</td>
-    <td>${fmtInt(tot.downloads)}</td><td>${fmtMoney(tot.dlCost)}</td><td>${fmtInt(tot.activations)}</td>
-    <td>${fmtMoney(tot.actCost)}</td><td>—</td><td>${fmtInt(tot.retained)}</td><td>${fmtMoney(tot.retCost)}</td><td>${fmtPct(tot.retRate)}</td>`;
-  if(prev) h+=`<td>${deltaHtml(chg(tot.spend,pt.spend))}</td><td>${deltaHtml(chg(tot.actCost,pt.actCost),{invertCost:true})}</td>`;
+    <td>${fmtInt(tot.downloads)}</td>${costCell(tot.dlCost,pt?.dlCost)}
+    <td>${fmtInt(tot.activations)}</td>${costCell(tot.actCost,pt?.actCost)}
+    <td>—</td><td>${fmtInt(tot.retained)}</td>${costCell(tot.retCost,pt?.retCost)}<td>${fmtPct(tot.retRate)}</td>`;
+  if(prev) h+=`<td>${deltaHtml(chg(tot.spend,pt.spend))}</td>`;
   h+='</tr></tbody></table>';
   document.getElementById("chTable").innerHTML=h;
 }
@@ -889,21 +907,21 @@ function renderJLTable(weekKey){
     fourGames:JL_SUM_FOUR,actCost:JL_SUM_SPEND/JL_SUM_ACT,startCost:(J1.total.starts+J2.total.starts+J3.total.starts)?JL_SUM_SPEND/(J1.total.starts+J2.total.starts+J3.total.starts):null,
     fourCost:JL_SUM_SPEND/JL_SUM_FOUR}:JL[WEEKS.find(w=>w.key===weekKey)[3]].total;
   let h='<table><thead><tr><th>人群包</th><th>消耗</th><th>激活数</th><th>激活成本</th><th>开局数</th><th>开局成本</th><th>完成四局数</th><th>完成四局成本</th>';
-  if(prev) h+='<th>消耗环比</th><th>激活成本环比</th>';
+  if(prev) h+='<th>消耗环比</th>';
   h+='</tr></thead><tbody>';
   cur.slice().sort((a,b)=>b.spend-a.spend).forEach(r=>{
     const pr=prev?prev.find(x=>x.name===r.name):null;
     h+=`<tr><td>${r.name}</td><td>${fmtMoney(r.spend)}</td><td>${fmtInt(r.activations)}</td>
-      <td>${fmtMoney(r.actCost)}</td><td>${fmtInt(r.starts)}</td><td>${fmtMoney(r.startCost)}</td>
-      <td>${fmtInt(r.fourGames)}</td><td>${fmtMoney(r.fourCost)}</td>`;
-    if(prev) h+=`<td>${deltaHtml(chg(r.spend,pr?.spend))}</td><td>${deltaHtml(chg(r.actCost,pr?.actCost),{invertCost:true})}</td>`;
+      ${costCell(r.actCost,pr?.actCost)}<td>${fmtInt(r.starts)}</td>${costCell(r.startCost,pr?.startCost)}
+      <td>${fmtInt(r.fourGames)}</td>${costCell(r.fourCost,pr?.fourCost)}`;
+    if(prev) h+=`<td>${deltaHtml(chg(r.spend,pr?.spend))}</td>`;
     h+='</tr>';
   });
   const pt=prev?JL[WEEKS.find(w=>w.key===prevKey)[3]].total:null;
   h+=`<tr class="total-row"><td>汇总</td><td>${fmtMoney(tot.spend)}</td><td>${fmtInt(tot.activations)}</td>
-    <td>${fmtMoney(tot.actCost)}</td><td>${fmtInt(tot.starts)}</td><td>${fmtMoney(tot.startCost)}</td>
-    <td>${fmtInt(tot.fourGames)}</td><td>${fmtMoney(tot.fourCost)}</td>`;
-  if(prev) h+=`<td>${deltaHtml(chg(tot.spend,pt?.spend))}</td><td>${deltaHtml(chg(tot.actCost,pt?.actCost),{invertCost:true})}</td>`;
+    ${costCell(tot.actCost,pt?.actCost)}<td>${fmtInt(tot.starts)}</td>${costCell(tot.startCost,pt?.startCost)}
+    <td>${fmtInt(tot.fourGames)}</td>${costCell(tot.fourCost,pt?.fourCost)}`;
+  if(prev) h+=`<td>${deltaHtml(chg(tot.spend,pt?.spend))}</td>`;
   h+='</tr></tbody></table>';
   document.getElementById("jlTable").innerHTML=h;
 }
@@ -932,22 +950,22 @@ function renderType(weekKey){
   ],names,fmtMoney0,true),true);
   const prev=weekKey==="W3"?TW1:null;
   let h='<table><thead><tr><th>素材类型</th><th>消耗</th><th>消耗占比</th><th>展示数</th><th>点击数</th><th>激活数</th><th>注册数</th><th>完成四局数</th><th>激活成本</th><th>开局成本</th><th>完成四局成本</th>';
-  if(prev) h+='<th>消耗环比</th><th>激活成本环比</th>';
+  if(prev) h+='<th>消耗环比</th>';
   h+='</tr></thead><tbody>';
   sorted.forEach(r=>{
     const pr=prev?prev.rows.find(x=>x.name===r.name):null;
     h+=`<tr><td>${r.name}</td><td>${fmtMoney(r.spend)}</td><td>${fmtPct(r.share)}</td>
       <td>${fmtInt(r.impressions)}</td><td>${fmtInt(r.clicks)}</td><td>${fmtInt(r.activations)}</td>
-      <td>${fmtInt(r.registrations)}</td><td>${fmtInt(r.fourGames)}</td><td>${fmtMoney(r.actCost)}</td>
-      <td>${fmtMoney(r.startCost)}</td><td>${fmtMoney(r.fourCost)}</td>`;
-    if(prev) h+=`<td>${deltaHtml(chg(r.spend,pr?.spend))}</td><td>${deltaHtml(chg(r.actCost,pr?.actCost),{invertCost:true})}</td>`;
+      <td>${fmtInt(r.registrations)}</td><td>${fmtInt(r.fourGames)}</td>
+      ${costCell(r.actCost,pr?.actCost)}${costCell(r.startCost,pr?.startCost)}${costCell(r.fourCost,pr?.fourCost)}`;
+    if(prev) h+=`<td>${deltaHtml(chg(r.spend,pr?.spend))}</td>`;
     h+='</tr>';
   });
   h+=`<tr class="total-row"><td>视频合计</td><td>${fmtMoney(blk.total.spend)}</td><td>${fmtPct(blk.total.share)}</td>
     <td>${fmtInt(blk.total.impressions)}</td><td>${fmtInt(blk.total.clicks)}</td><td>${fmtInt(blk.total.activations)}</td>
-    <td>${fmtInt(blk.total.registrations)}</td><td>${fmtInt(blk.total.fourGames)}</td><td>${fmtMoney(blk.total.actCost)}</td>
-    <td>${fmtMoney(blk.total.startCost)}</td><td>${fmtMoney(blk.total.fourCost)}</td>`;
-  if(prev) h+=`<td>${deltaHtml(chg(blk.total.spend,prev.total.spend))}</td><td>${deltaHtml(chg(blk.total.actCost,prev.total.actCost),{invertCost:true})}</td>`;
+    <td>${fmtInt(blk.total.registrations)}</td><td>${fmtInt(blk.total.fourGames)}</td>
+    ${costCell(blk.total.actCost,prev?.total.actCost)}${costCell(blk.total.startCost,prev?.total.startCost)}${costCell(blk.total.fourCost,prev?.total.fourCost)}`;
+  if(prev) h+=`<td>${deltaHtml(chg(blk.total.spend,prev.total.spend))}</td>`;
   h+='</tr></tbody></table>';
   document.getElementById("typeTable").innerHTML=h;
 }
@@ -992,11 +1010,17 @@ document.getElementById("catCards").innerHTML=[{r:v28,tot:c28.total.spend,c:COLO
       <div class="cat-metric"><div class="l">完成四局成本</div><div class="v num">${fmtMoney(r.fourCost)}</div></div>
     </div>
   </article>`).join("");
+function catPrev(r){
+  return r.week==="12.28-1.3"?(r.name==="合计"?c21.total:c21.rows.find(x=>x.name===r.name)):null;
+}
 function renderCatTable(){
-  const f=(r)=>`<tr class="${r.name==="合计"?'total-row':''}"><td>${r.week}</td><td>${r.name||"合计"}</td>
+  const f=(r)=>{
+    const p=catPrev(r);
+    return `<tr class="${r.name==="合计"?'total-row':''}"><td>${r.week}</td><td>${r.name||"合计"}</td>
     <td>${fmtMoney(r.spend)}</td><td>${fmtPct(r.share)}</td><td>${fmtInt(r.impressions)}</td><td>${fmtInt(r.clicks)}</td>
     <td>${fmtInt(r.activations)}</td><td>${fmtInt(r.registrations)}</td><td>${fmtInt(r.fourGames)}</td>
-    <td>${fmtMoney(r.actCost)}</td><td>${fmtMoney(r.startCost)}</td><td>${fmtMoney(r.fourCost)}</td></tr>`;
+    ${costCell(r.actCost,p?.actCost)}${costCell(r.startCost,p?.startCost)}${costCell(r.fourCost,p?.fourCost)}</tr>`;
+  };
   document.getElementById("catTable").innerHTML='<table><thead><tr><th>时间</th><th>素材分类</th><th>消耗</th><th>消耗占比（源表）</th><th>展示数</th><th>点击数</th><th>激活数</th><th>注册数</th><th>完成四局数</th><th>激活成本</th><th>开局成本</th><th>完成四局成本</th></tr></thead><tbody>'+
     [...c21.rows,c21.total,...c28.rows,c28.total].map(f).join("")+'</tbody></table>';
 }
@@ -1024,9 +1048,16 @@ document.getElementById("mwCards").innerHTML=[{r:mwV,c:COLORS[0]},{r:mwP,c:COLOR
 const mwFields=[["消耗",fmtMoney],["消耗占比",v=>fmtPct(v)],["展示数",fmtInt],["点击数",fmtInt],["激活数",fmtInt],
   ["注册数",fmtInt],["完成四局数",fmtInt],["激活成本",fmtMoney],["开局成本",fmtMoney],["完成四局成本",fmtMoney]];
 const mwKeys=["spend","share","impressions","clicks","activations","registrations","fourGames","actCost","startCost","fourCost"];
+const mwCostIdx=[7,8,9], mwCostKeys=["actCost","startCost","fourCost"];
 document.getElementById("mwTable").innerHTML='<table><thead><tr><th>素材分类</th>'+mwFields.map(f=>'<th>'+f[0]+'</th>').join("")+'</tr></thead><tbody>'+
-  MW.map(r=>`<tr class="${r.name==="合计"?'total-row':''}"><td>${r.name}</td>`+
-    mwKeys.map((k,i)=>`<td>${mwFields[i][1](r[k])}</td>`).join("")+'</tr>').join("")+'</tbody></table>';
+  MW.map(r=>{
+    const pr=r.week==="12.28-1.3"?c21.rows.find(x=>x.name===r.name):null;
+    const note=pr?"跨表参考":"";
+    return `<tr class="${r.name==="合计"?'total-row':''}"><td>${r.name}</td>`+
+      mwKeys.map((k,i)=>mwCostIdx.includes(i)
+        ? costCell(r[k],pr?.[mwCostKeys[mwCostIdx.indexOf(i)]]??null,fmtMoney,note)
+        : `<td>${mwFields[i][1](r[k])}</td>`).join("")+'</tr>';
+  }).join("")+'</tbody></table>';
 
 /* ---------- Nav active ---------- */
 const secs=[...document.querySelectorAll("main section")];
